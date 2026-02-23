@@ -1,0 +1,32 @@
+-- Get admin in escape tsunami for brainrots
+
+-- Function to check if a player is an admin
+local function isAdmin(player)
+    for _, group in pairs(player:GetGroups()) do
+        if group:GetName() == "admin" then
+            return true
+        end
+    end
+    return false
+end
+
+-- Function to check if a player is in the escape tsunami game
+local function isInEscapeTsunami(player)
+    return player:GetName():match("escape_tsunami") ~= nil
+end
+
+-- Function to check if a player is a brainrot
+local function isBrainrot(player)
+    return player:GetName():match("brainrot") ~= nil
+end
+
+-- Main function
+local function main()
+    for _, player in pairs(game:GetService("Players"):GetPlayers()) do
+        if isAdmin(player) and isInEscapeTsunami(player) and isBrainrot(player) then
+            player:Kick("Admin kicked you for being a brainrot in escape tsunami")
+        end
+    end
+end
+
+-- Run the main function
